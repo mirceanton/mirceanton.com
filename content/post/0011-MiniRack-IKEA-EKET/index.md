@@ -50,7 +50,7 @@ Through the middle of each spacer is a hole for a long wood screw. It goes throu
 
 ![Cross-section through one spacer: the EKET wall, the spacer hooked over its front edge, the heat-set insert in the top half of the hole, the rack rail, and the wood screw going through all of them into the wall](./img/spacer-screw.webp)
 
-There are six of them, three per side, in plain white PLA with 15% gyroid infill. The sides are left open for airflow, for now.
+There are six of them, three per side, in plain white PLA with 15% gyroid infill. The sides are left open for airflow, for now. The files are [on MakerWorld](https://makerworld.com/en/models/3702659-ikea-eket-10-rack-rail-spacers).
 
 ## The Rack Math I Got Wrong
 
@@ -92,7 +92,7 @@ This is the one device mount I designed myself. It has a bed with holes for the 
 
 {{< video src="img/pn64-mount.mp4" poster="img/pn64-mount-poster.webp" width="1600" height="900" alt="The PN64 mount in CAD, pushing in on the feet holes, the power brick holder and the cable holes" >}}
 
-It was also the hardest print in the build. No orientation worked without supports, and it fell over mid-print a couple of times, so I split it with a dovetail joint in OrcaSlicer and printed it in two halves. It's held up fine so far 🤞
+It was also the hardest print in the build. No orientation worked without supports, and it fell over mid-print a couple of times, so I split it with a dovetail joint in OrcaSlicer and printed it in two halves. It's held up fine so far 🤞 The files are [on MakerWorld](https://makerworld.com/en/models/3703208-asus-pn64-mini-pc-10-rack-mount).
 
 ### The NAS
 
@@ -155,7 +155,7 @@ My first fix was cutting fan holes into the EKET's stock back panel. That solved
 - **Cutouts:** the middle holds the Ethernet keystones and a 12 V pass-through, and there are cable pass-throughs built in.
 - **Fan control:** a PWM controller from AliExpress with a knob, so it's manual. I set it once to balance airflow and noise and left it.
 
-The weak spot is the magnets. If I shake the cabinet too hard, a panel falls off. The next version gets alignment pegs, screw points or stronger magnets.
+The weak spot is the magnets. If I shake the cabinet too hard, a panel falls off. The next version gets alignment pegs, screw points or stronger magnets. This version is [on MakerWorld](https://makerworld.com/en/models/3704035-ikea-eket-magnetic-ventilated-back-panel).
 
 ## Power
 
@@ -165,19 +165,17 @@ For now, power is a basic power strip bolted to the inside wall. I'd like to rep
 
 | Part | Designer | Where |
 | --- | --- | --- |
-| Rail spacers (×6) | Me | <!-- TODO --> Coming soon |
-| Back panel (frame, 6 panels, couplers) | Me | <!-- TODO --> Coming soon |
-| Asus PN64 mount (1.66U) | Me | <!-- TODO --> Coming soon |
+| Rail spacers (×6) | Me | [MakerWorld](https://makerworld.com/en/models/3702659-ikea-eket-10-rack-rail-spacers) |
+| Back panel (frame, 6 panels, couplers) | Me | [MakerWorld](https://makerworld.com/en/models/3704035-ikea-eket-magnetic-ventilated-back-panel) |
+| Asus PN64 mount (1.66U) | Me | [MakerWorld](https://makerworld.com/en/models/3703208-asus-pn64-mini-pc-10-rack-mount) |
 | Lenovo ThinkCentre Tiny mount | Tim (Timmi101) | [MakerWorld](https://makerworld.com/en/models/1945283-lenovo-thinkcentre-tiny-10-rack-mount-m720q#profileId-2280061) |
 | ZimaBoard 2 mount | DesignBot | [MakerWorld](https://makerworld.com/en/models/1927437-zimaboard-2-10-rack-pcie-dual-nvme-m-2-ssd-card#profileId-2068736) |
 | 1U 4× 2.5" bay + 3 keystones | Nautilus Forge | [MakerWorld](https://makerworld.com/en/models/2897784-10-inch-rack-1u-4x-2-5-inch-hdd-3x-keystones#profileId-3238822) |
-| RB5009 10-inch mount | Me, remixed from mseidler's Printables model | <!-- TODO --> Coming soon; original on [Printables](https://www.printables.com/model/1236191-mikrotik-rb5009-10-inch-rack-mount) |
+| RB5009 10-inch mount | mseidler (I use my own remix of it) | [Printables](https://www.printables.com/model/1236191-mikrotik-rb5009-10-inch-rack-mount) |
 | MikroTik 10-inch rack ears (CRS310) | klayf | [MakerWorld](https://makerworld.com/en/models/1190849-mikrotik-10-inch-mini-rack-ears-rmk-2-10-alternati#profileId-1202558) |
 | Half-U 7-port keystone patch panel | Nautilus Forge | [MakerWorld](https://makerworld.com/en/models/2875409-10-inch-rack-patch-panel-keystone-bonanza#profileId-3210706) |
 | Height-adjustable feet | Ondra7 | [MakerWorld](https://makerworld.com/en/models/1608261-height-adjustable-leg#profileId-1696165) |
 | 8-port patch panel + JetKVM (the old 1U plate) | MrVue | [MakerWorld](https://makerworld.com/en/models/1298168-8-port-patch-panel-and-jetkvm#profileId-1329990) |
-
-I'll publish my own designs as STL and 3MF files, most likely on MakerWorld, and link them here once they're up.
 
 ## Parts List
 
