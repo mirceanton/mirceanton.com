@@ -1,18 +1,18 @@
-{{- /* Older and newer post links, then comments. */ -}}
+{{- /* Newer and older post links, then comments. */ -}}
 {{- $posts := (where site.RegularPages "Section" .Section).ByDate.Reverse -}}
-{{- $older := $posts.Next . -}}
-{{- $newer := $posts.Prev . -}}
+{{- $older := $posts.Prev . -}}
+{{- $newer := $posts.Next . -}}
 {{- if or $older $newer }}
 <nav class="post-nav" aria-label="More posts">
-  {{- with $older }}
-  <a class="press" href="{{ .RelPermalink }}"><span class="dir">← OLDER</span><span class="t">{{ .Title }}</span></a>
-  {{- else }}
-  <span class="none"><span class="dir">← OLDER</span><span class="t">This is the first post</span></span>
-  {{- end }}
   {{- with $newer }}
-  <a class="press newer" href="{{ .RelPermalink }}"><span class="dir">NEWER →</span><span class="t">{{ .Title }}</span></a>
+  <a class="press" href="{{ .RelPermalink }}"><span class="dir">← NEWER</span><span class="t">{{ .Title }}</span></a>
   {{- else }}
-  <span class="none"><span class="dir">NEWER →</span><span class="t">This is the latest post</span></span>
+  <span class="none"><span class="dir">← NEWER</span><span class="t">This is the latest post</span></span>
+  {{- end }}
+  {{- with $older }}
+  <a class="press older" href="{{ .RelPermalink }}"><span class="dir">OLDER →</span><span class="t">{{ .Title }}</span></a>
+  {{- else }}
+  <span class="none older"><span class="dir">OLDER →</span><span class="t">This is the first post</span></span>
   {{- end }}
 </nav>
 {{- end }}

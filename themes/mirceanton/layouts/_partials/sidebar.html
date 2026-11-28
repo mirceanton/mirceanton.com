@@ -1,7 +1,5 @@
 {{- $avatar := false -}}
 {{- with resources.Get (site.Params.avatar | default "img/icon.png") -}}{{- $avatar = .Resize "248x webp q85" -}}{{- end -}}
-{{- $tagline := strings.TrimSuffix "!" (site.Params.tagline | default "") | strings.TrimSpace -}}
-{{- $parts := split $tagline ", " -}}
 {{- $labels := dict "github" "GitHub" "youtube" "YouTube" "link" "All links" "mail" "Email" "rss" "RSS" -}}
 {{- /* A div with a role, not <aside>: on phones the script makes it a modal dialog while it is open. */}}
 <div class="sidebar" id="sidebar" role="complementary" aria-label="Site">
@@ -15,9 +13,6 @@
     {{- with $avatar }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">{{ end -}}
   </a>
   <a class="brand" href="{{ "/" | relURL }}">{{ site.Params.author | default site.Title }}</a>
-  {{- with $tagline }}
-  <p class="tagline"><span class="prompt">&gt;</span> {{ if gt (len $parts) 1 }}{{ index $parts 0 }},<br>&nbsp; {{ delimit (after 1 $parts) ", " }}{{ else }}{{ . }}{{ end }}<span class="cursor" aria-hidden="true"></span></p>
-  {{- end }}
 
   <nav class="side-nav" aria-label="Main">
     <ul>

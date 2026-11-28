@@ -7,7 +7,6 @@ theme: mirceanton # themes/mirceanton
 title: Mircea Anton
 params:
   author: mirceanton
-  tagline: DevOps by day, HomeOps by night!
   description: In this blog I share my insights and experiences in the realm of devops and the tools and technologies I use in my home lab.
   avatar: img/icon.png # sidebar avatar, a path under assets/
   mainSections: [post] # what the home page, archives and search list
