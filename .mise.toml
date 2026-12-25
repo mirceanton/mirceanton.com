@@ -1,6 +1,6 @@
 [tools]
 # Static Site Generator
-hugo-extended = "0.172.4"
+hugo-extended = "0.173.0"
 
 # Linters
 actionlint = "1"
