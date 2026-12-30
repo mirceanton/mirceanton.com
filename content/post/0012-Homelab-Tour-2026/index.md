@@ -1,6 +1,7 @@
 ---
 title: "Everything Running in My Homelab: The Full 2026 List, with Links"
 slug: homelab-tour-2026
+image: { path: featured.webp }
 date: "2026-12-30"
 draft: true
 
