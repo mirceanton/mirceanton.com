@@ -417,9 +417,7 @@ And this is the part that I kind of brought upon myself by running Kubernetes at
 
 Well, definitely not with that last list. You don't need three clusters to get started, and you don't really need Kubernetes at all. Out of the 105 things on this page, there are six that I use a lot, some of the others I use every now and then, and most of the rest is only there to keep the first ones running.
 
-So if you're just starting out, I'd say pick one app from the first half of this post, run it on an old laptop that you have lying around, and see if you like it. If you do, you can always get a bit carried away with it later, like I did.
-
-<!-- TODO(Mircea): name the one app you'd tell a beginner to start with, and why. The script only says "pick one". -->
+So if you're just starting out, I'd say pick one app, run it on an old laptop that you have lying around, and see if you like it. And if you want me to pick it for you, I'd go with [Jellyfin](#jellyfin). Put a few of your own movies on there, open it on your TV or on your phone, and you've already got something that you can actually use. If you like it, you can always get a bit carried away with it later, like I did.
 
 And since I'll definitely be adding more, let me know in the comments what I should try out next year, and I'll go write it down in my very much not self-hosted notebook.
 
