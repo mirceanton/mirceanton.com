@@ -12,14 +12,14 @@ tags:
   - GitOps
 
 description: |
-  The full list from my 2026 homelab tour: all 106 things running across my three Kubernetes clusters, what each one does, and a link to every project I can link to.
+  The full list from my 2026 homelab tour: 105 things running across my three Kubernetes clusters, what each one does, and a link to every project I can link to.
 ---
 
 In my 2026 homelab tour I said that there's over 100 things running in here, and then I only had time to talk about less than half of them. So this post is the full list, with a short description of what each one does and a link, in case you want to try any of them out for yourself.
 
 <!-- TODO(Mircea): link "2026 homelab tour" above to the video once it is live. -->
 
-I counted them on December 30, 2026, straight from the Git repositories that deploy them, and I got to **106**. Each thing only counts once, even if it runs in more than one cluster, and I didn't count helpers such as an app's own database or metrics exporter separately. The operating systems and the apps I have on my phone and computer aren't in there either, so if anything, that number is on the low side.
+I counted them on December 30, 2026, straight from the Git repositories that deploy them, and there are **105** on this page. Each thing only counts once, even if it runs in more than one cluster, and I didn't count helpers such as an app's own database or metrics exporter separately. The operating systems and the apps I have on my phone and computer aren't in there either, so if anything, that number is on the low side.
 
 It's also going to be wrong pretty soon, because I keep adding things. The repositories are public though, so you can always go and check what's running in there right now, and see how each app is configured while you're at it:
 
@@ -29,7 +29,7 @@ It's also going to be wrong pretty soon, because I keep adding things. The repos
 
 They all use the same layout, so if you're looking for a specific app, you'll find it in `apps/<namespace>/<app>`.
 
-> **Short on time?** Out of all of these, the ones I use the most are Jellyfin, Navidrome, Immich, Bambuddy, Home Assistant and Firefly III. I marked them with **Top six** below, and you can jump straight to any of them from the table of contents.
+> **Short on time?** Out of all of these, the ones I use the most are [Jellyfin](#jellyfin), [Navidrome](#navidrome), [Immich](#immich), [Bambuddy](#bambuddy), [Home Assistant](#home-automation) and [Firefly III](#firefly-iii), so you can start with those.
 {.prompt-tip}
 
 ## Where It All Runs
@@ -59,169 +59,161 @@ Let's start with the ones that a human would actually open and use. All of them 
 
 #### Keycloak Dashboard
 
+Everything starts from my [dashboard](https://github.com/mirceanton/keycloak-dashboard). It looks a lot like [Homer](https://github.com/homer-dashboard/homer), and that's on purpose, since that's what inspired it. The problem with most dashboards is that they're basically a static list of links, so everybody sees all of the apps, including the ones they can't actually log into.
+
 ![My dashboard, with the apps grouped by category](./img/dashboard.webp)
 
-Everything starts from my [dashboard](https://github.com/mirceanton/keycloak-dashboard). You log in once, and you get a list of all of the apps that you have access to. I made this one, and it works by reading your permissions from the Keycloak token, so it only shows you what you're actually allowed to open.
+So I vibe coded my own version, which talks to Keycloak instead. When you log in, it looks at which roles you have, and it only shows you the apps that you're configured to be able to access. There's no separate list of apps for me to maintain either, because they come straight from Keycloak.
 
 #### Keycloak
 
+Which brings us to [Keycloak](https://www.keycloak.org/) itself, the thing that handles the logins. Every app gets its own client in there, each client has its own roles, and I map those roles to the users. If you have a role on an app, you can log into it and it shows up on your dashboard, and if you don't, well, as far as you're concerned it doesn't exist.
+
 ![The Keycloak login page](./img/keycloak-login.webp)
 
-[Keycloak](https://www.keycloak.org/) is what handles the login part, so I have one account for every app that supports single sign-on. I picked it mostly because I already knew it from work. It's a bit heavy, and there are definitely other options out there if you don't already know it.
+I picked it mostly because I already knew it from work. It's a bit heavy, and there are definitely other options out there if you don't already know it.
 
-What does annoy me is how many self-hosted apps still don't support single sign-on at all, which makes managing users a lot more painful than it should be.
+What does annoy me is how many self-hosted apps still don't support single sign-on at all, or only do it if you pay for the more expensive plan, which makes managing users a lot more painful than it should be. There's an entire [wall of shame](https://sso.tax) for that second category.
 
 ### Media
 
 #### Jellyfin
 
-**Top six.** I have my own movies and shows on my NAS, and [Jellyfin](https://jellyfin.org/) gives them a nice interface and streams them to whatever device I'm on. You probably already know about this one, so I'll just say that I'm also quite interested in trying out Silo next year, which claims to be a more modern, Jellyfin-compatible media server.
+I have my own movies and shows on my NAS, and [Jellyfin](https://jellyfin.org/) gives them a nice interface and streams them to whatever device I'm on. You probably already know about this one, so I'll just say that I'm also quite interested in trying out [Silo](https://github.com/Silo-Server/silo-server) next year, which claims to be a more modern, Jellyfin-compatible media server.
 
 {{< video src="img/jellyfin.mp4" poster="img/jellyfin-poster.webp" width="1280" height="720" alt="Opening Big Buck Bunny in Jellyfin and playing it. Film: (c) Blender Foundation, CC BY 3.0" >}}
 
 #### Navidrome
 
-![The Weekly Discovery playlist in Navidrome, built by an agent](./img/navidrome-weekly.webp)
+[Navidrome](https://www.navidrome.org/) serves my music library, and I listen to it through Symfonium on Android and Sonora on the Mac.
 
-**Top six.** [Navidrome](https://www.navidrome.org/) serves my music library, and I listen to it through Symfonium on Android and Sonora on the Mac.
+{{< video src="img/navidrome.mp4" poster="img/navidrome-poster.webp" width="1280" height="720" alt="Opening the Weekly Discovery playlist in Navidrome and scrolling through its 45 songs" >}}
 
-The thing I missed the most after leaving Spotify was the "for you" playlists, so right now I have an AI agent that goes through my library on a schedule and builds some for me, like the one above. It's a poor man's implementation, if I'm being honest, and I'm working on something better for a future video.
+The things I missed the most after leaving Spotify were the "for you" playlists and the discovery algorithm, because a library that only has the music I already know about is not that great at showing me something new. Right now I have an AI agent that goes through my library on a schedule and builds some playlists for me, like the one above. That kind of covers the first part, but it can only pick from what I already have, so I still miss the discovery one. It's a poor man's implementation, if I'm being honest, and I'm working on something better for a future video.
 
 #### Immich
 
-**Top six.** [Immich](https://immich.app/) is my Google Photos replacement. My phone's camera roll syncs to it automatically, and I can search for what's actually in a photo, so if I'm ever in need of a pigeon, I can just type that in and it finds all of them.
+[Immich](https://immich.app/) is my Google Photos replacement. My phone's camera roll syncs to it automatically, and I can search for what's actually in a photo, so if I'm ever in need of a pigeon, I can just type that in and it finds all of them.
 
 {{< video src="img/immich.mp4" poster="img/immich-poster.webp" width="1280" height="720" alt="Searching for pigeon in Immich and getting a page full of pigeon photos" >}}
 
+The search works by running a machine learning model over every photo, and that happens in my own cluster as well, so nobody else has to look at my pictures for me to be able to find them. Other than that it does pretty much what you'd expect it to, with albums, a map of where the photos were taken and a way to share them with other people.
+
 #### Karakeep
 
-[Karakeep](https://karakeep.com/) is where I save my bookmarks, usually through its Safari extension. Your browser can already do that, but Karakeep also saves a copy of the page, so if that blog post I bookmarked disappears in two years, I can still read it. It fills in the title for me as well, and it uses a small AI model to look at what's in there and tag it.
+[Karakeep](https://karakeep.com/) is where I save my bookmarks. Your browser can already do that, but Karakeep doesn't care which browser or which device you're on, so what I save from Safari on my laptop is also there in Firefox on my gaming PC and in Brave on my Android phone.
 
 {{< video src="img/karakeep-save.mp4" poster="img/karakeep-save-poster.webp" width="1280" height="720" alt="Pasting a link to the Kubernetes docs into Karakeep, which saves it and fills in the title" >}}
 
+It also saves a copy of the page, so if that blog post I bookmarked disappears in two years, I can still read it. It fills in the title for me, and it uses a small AI model to look at what's in there and tag it.
+
 #### BookOrbit
 
-![My ebook library in BookOrbit](./img/bookorbit.webp)
+[BookOrbit](https://bookorbit.app/) is for my ebooks, and the reason I'm using this one in particular is that it syncs with [my Kobo](https://ereader.kobo.com/en-us/products/kobo-clara-bw). I can add a book to my library and it simply shows up on my e-reader. It does seem to get more and more complicated with every release, but the parts that I need just work, so I never really bothered to look for something else.
 
-[BookOrbit](https://bookorbit.app/) is for my ebooks, and the reason I'm using this one in particular is that it syncs with my Kobo. I can add a book to my library and it simply shows up on my e-reader. It does seem to get more and more complicated with every release, but the parts that I need just work, so I never really bothered to look for something else.
+{{< video src="img/bookorbit.mp4" poster="img/bookorbit-poster.webp" width="1280" height="720" alt="Uploading The Time Machine by H. G. Wells to my BookOrbit library" >}}
+
+There is a bit of drama behind it, though, and I think you should know about it before you deploy it. There used to be an app called BookLore, whose maintainer had a pretty public falling out with the community back in March, mostly over large amounts of AI-generated code, and then took the project down. Some of the other contributors forked it and turned it into [Grimmory](https://github.com/grimmory-tools/grimmory), and a few months later it came out that [the developer behind BookOrbit is the same one](https://www.reddit.com/r/selfhosted/comments/1w9h1b4/comment/p8adm61/) that was behind BookLore.
+
+So if that's a deal breaker for you, Grimmory is the one to look at. The reason I'm not running it is that it uses MariaDB, and I didn't like that because I already run [CloudNativePG](https://cloudnative-pg.io/) for my databases, which only does PostgreSQL.
 
 #### Suchi
 
-![Searching for the manual of a Supermicro motherboard in Suchi](./img/suchi-search.webp)
+[Suchi](https://suchi.page/) is where I keep my documents. I used to run Paperless-ngx for this, and there's nothing inherently wrong with it, but it was using quite a lot of resources for how little I was using it. Suchi is one Go binary with an embedded SQLite, so it's a lot lighter, and it also comes with a really nice [mobile app](https://github.com/johnnybravo-xyz/suchi-companion) with a camera scanner.
 
-[Suchi](https://suchi.page/) is where I keep my documents. I used to run Paperless-ngx for this, and there's nothing inherently wrong with it, but it was using quite a lot of resources for how little I was using it. Suchi is one Go binary with an embedded SQLite, so it's a lot lighter, and it also comes with a really nice mobile app with a camera scanner.
+{{< video src="img/suchi.mp4" poster="img/suchi-poster.webp" width="1280" height="720" alt="Searching for supermicro in Suchi and opening the manual of my motherboard" >}}
 
 #### Miru
 
-![Miru's libraries page: 109 movies taking up 1.6 TB, out of which 536 GB is stale, and 52 shows taking up 1.5 TB, out of which 1.1 TB is stale](./img/miru-libraries.webp)
+[Miru](https://github.com/hononeko/miru) connects to both Jellyfin and Navidrome, so it covers the movies, the shows and the music in one place. It shows you who is watching or listening to what right now, it keeps the history, and it has all sorts of statistics about it, including a year in review.
 
-[Miru](https://github.com/hononeko/miru) connects to Jellyfin and Navidrome and shows you who is watching what, with all sorts of statistics about it. It also has a libraries page, which compares how much space everything takes up with how much of it is actually being watched. According to that, more than a quarter of my movies have never been played, not even once, by anyone.
+{{< video src="img/miru.mp4" poster="img/miru-poster.webp" width="1280" height="720" alt="Miru's libraries page, zooming in on the libraries: 109 movies and 52 shows from Jellyfin, and 116 artists from Navidrome" >}}
+
+It also has this libraries page, which compares how much space everything takes up with how much of it is actually being used. "Stale" means that nobody has touched it in the last 180 days, and in my case that's 536 GB out of the 1.6 TB of movies, 1.1 TB out of the 1.5 TB of shows, and nearly all of my music. More than a quarter of my movies have never been played, not even once, by anyone.
 
 ### Downloads
 
 And here, if you know, you know.
 
-These ones make a lot more sense together than they do one by one, so here's how they fit. Sonarr, Radarr and Lidarr each look after one library, for shows, movies and music. They keep track of what's in there and what's missing, they ask Prowlarr where to look for it, and they hand the actual download over to qBittorrent. Once that's done, they rename the files and put them in the right folder on my NAS, which is the same one that Jellyfin and Navidrome read from. So whatever comes in just shows up in there, without me having to move any files around.
+These ones make a lot more sense together than they do one by one, so here's how they fit. [Sonarr](https://sonarr.tv/), [Radarr](https://radarr.video/) and [Lidarr](https://lidarr.audio/) each look after one library, for shows, movies and music. They keep track of what's in there and what's missing, they ask [Prowlarr](https://prowlarr.com/) where to look for it, with a bit of help from [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) for the websites that sit behind Cloudflare, and they hand the actual download over to [qBittorrent](https://www.qbittorrent.org/), which I manage through [qui](https://getqui.com/) because it has a much nicer interface.
 
-#### Sonarr
-
-[Sonarr](https://sonarr.tv/) is the one for TV shows. You tell it which shows you're following, and it keeps an eye on the release calendar, so it knows which episodes are already in your library, which ones are missing and which ones haven't aired yet. It also takes care of naming everything consistently, which matters more than you'd think, since that's what Jellyfin goes by when it's trying to figure out what it's looking at.
-
-#### Radarr
-
-[Radarr](https://radarr.video/) is pretty much the same thing, but for movies. It started out as a fork of Sonarr, so if you know your way around one of them, you already know how to use the other. You can also set up quality profiles in both of them, to decide what resolution and what size you're happy with.
-
-#### Lidarr
-
-[Lidarr](https://lidarr.audio/) completes the set, and it does the same for music. It works with artists and albums instead of shows and episodes, and in my case it looks after the library that Navidrome is serving.
-
-#### Bazarr
-
-[Bazarr](https://www.bazarr.media/) connects to Sonarr and Radarr, looks at what's in the library, and finds the subtitles that are missing, in the languages you ask for.
-
-#### Prowlarr
-
-[Prowlarr](https://prowlarr.com/) manages the indexers, which are the places that the other apps search in. Without it, you'd have to add every single one of them to Sonarr, then to Radarr, then to Lidarr, and then do it all over again whenever something changes. With Prowlarr you only do it once, and it syncs them to all of the others.
-
-#### FlareSolverr
-
-[FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) is a small helper for Prowlarr. Some websites sit behind Cloudflare's browser check, which a normal API request can't get past, so this opens the page in an actual browser and passes the result along. It doesn't have an interface, so you kind of just deploy it and forget about it.
-
-#### qBittorrent
-
-[qBittorrent](https://www.qbittorrent.org/) is the BitTorrent client, so this is what does the actual downloading. The files land in a separate folder on the NAS first, and then the other apps pick them up from there.
-
-#### qui
-
-[qui](https://getqui.com/) is a much nicer web interface for qBittorrent. It also supports single sign-on, so in my case this is the only one of the two that's reachable from the browser, and qBittorrent just sits behind it.
-
-#### Shelfmark
-
-[Shelfmark](https://github.com/calibrain/shelfmark) is for books. It lets you search across multiple sources from a single page, and whatever you pick goes straight into my books folder.
+Once that's done, they rename the files and put them in the right folder on my NAS, which is the same one that Jellyfin and Navidrome read from, and [Bazarr](https://www.bazarr.media/) finds the subtitles that are missing. [Shelfmark](https://github.com/calibrain/shelfmark) does its own thing on the side, for books. So whatever comes in just shows up where it should, without me having to move any files around.
 
 #### Streamarr
 
-![Streamarr showing a video file with two audio tracks, where the French one is set as the default](./img/streamarr-tracks.webp)
+[Streamarr](https://github.com/mirceanton/streamarr) is the only one from here that I'll go into a bit more detail about, since it's one that I vibe coded to solve an itch I had. The problem is that a lot of files come with more than one audio track, and my media server sometimes defaults to the wrong language, which gets annoying when I'm trying to watch a movie.
 
-And then there's [Streamarr](https://github.com/mirceanton/streamarr), which is the one I made. The problem I'm trying to solve is that my media server sometimes defaults to the wrong language if there are more tracks in a file, which gets annoying when I'm trying to watch a movie.
+So Streamarr scans my libraries, looks at the audio and subtitle tracks inside of every file, and flags the ones that don't match the languages I want. From there I can remove a track, extract the subtitles or embed new ones, right from the browser.
 
-So Streamarr scans my libraries, looks at the audio and subtitle tracks inside of every file, and flags the ones that don't match the languages I want. From there I can remove a track, extract the subtitles or embed new ones, right from the browser. It's kind of like Tdarr, if you will, but I found that to be kind of complicated and heavy for what I needed. Most of the time I don't even have to do it by hand though, but more on that in the AI section.
+{{< video src="img/streamarr.mp4" poster="img/streamarr-poster.webp" width="1280" height="720" alt="The page for Big Buck Bunny in Streamarr, flagged because of a French audio track, then zooming in on the audio tracks and their Remove buttons" >}}
 
-### Home
+It's kind of like [Tdarr](https://tdarr.io/) or [FileFlows](https://fileflows.com/), if you will, but those can do a lot more than this, and I found that to be kind of complicated and heavy for what I needed. Most of the time I don't even have to do it by hand, but more on that in the AI section.
 
-#### Home Assistant
+### Home Automation
 
-![My Home Assistant dashboard, with the temperature in each room](./img/home-assistant.webp)
+Just like with the downloads, these three only really make sense together. All of my lights, buttons and other Zigbee devices talk to [Zigbee2MQTT](https://www.zigbee2mqtt.io/), which translates whatever they're saying into normal messages. It then sends those over to [Mosquitto](https://mosquitto.org/), and [Home Assistant](https://www.home-assistant.io/) picks them up from there. When I press a button in Home Assistant, the exact same thing happens, only in reverse.
 
-**Top six.** [Home Assistant](https://www.home-assistant.io/) controls my entire smart home, and it's all local. It also lets me set up automations that are super handy. For example, my Christmas tree lights turn on automatically at sunset and off at 3 in the morning.
+![My Home Assistant dashboard, with the temperature in each room, the weather and the AC units](./img/home-assistant.webp)
 
-#### Zigbee2MQTT
+- **Home Assistant** is the part that I actually look at. It controls my entire smart home, it's all local, and it lets me set up automations that are super handy. For example, my Christmas tree lights turn on automatically at sunset and off at 3 in the morning.
+- **Zigbee2MQTT** is what lets me use devices from different brands without needing a different app and a different hub for each one of them. IKEA bulbs, a Philips dimmer and Sonoff buttons all end up in the same list.
+- **Mosquitto** is the MQTT broker, so basically the post office in the middle. It doesn't know or care what a light bulb is, it only makes sure that the messages get to whoever is waiting for them.
 
-[Zigbee2MQTT](https://www.zigbee2mqtt.io/) is how Home Assistant talks to all of my Zigbee devices, without needing a different app and a different hub for every brand.
-
-#### Mosquitto
-
-[Mosquitto](https://mosquitto.org/) is the MQTT broker that sits between the two of them and passes the messages along.
+### Finances
 
 #### Firefly III
 
-![One of my rules in Firefly III, which turns the different names that Uber shows up under into a single one and puts them in the Taxi category](./img/firefly-rules.webp)
+[Firefly III](https://www.firefly-iii.org/) is a finance tracker. It keeps track of where all of my money is going, it sorts the transactions into categories, and I can set up a budget for each of those and see how I'm doing during the month. It can also handle things such as subscriptions, savings goals and reports.
 
-**Top six.** [Firefly III](https://www.firefly-iii.org/) keeps track of where all of my money is going. The thing with these apps is that they're only useful if your transactions are actually in there, and I know for a fact that I'm not going to add them by hand. There are ways to sync it with your bank, but I could never get that to work reliably.
+![My budgets in Firefly III, such as housing, food, transport and shopping. All of the amounts say zero, because privacy mode is on](./img/firefly-budgets.webp)
 
-So what I did instead is that I vibe coded [a phone app](https://github.com/mirceanton/firefly-flutter) that reads the notifications from my bank and adds the transactions for me. I also had to write a bunch of rules for it, like the one above, because the merchant names in those notifications are all over the place. The app runs on my phone and not in a cluster, so I didn't include it in the count.
+And no, my budget is not actually zero. It has a privacy mode that hides all of the amounts, which is really nice when you want to take a screenshot for your blog.
+
+The thing with these apps is that they're only useful if your transactions are actually in there, and I know for a fact that I'm not going to add them by hand. There are ways to sync it with your bank, but I could never get that to work reliably. So what I did instead is that I vibe coded [a phone app](https://github.com/mirceanton/firefly-flutter) that reads the notifications from my bank and adds the transactions for me. I also had to write a bunch of rules for it, because the merchant names in those notifications are all over the place. The app runs on my phone and not in a cluster, so I didn't include it in the count.
+
+### Health & Fitness
 
 #### SparkyFitness
 
-[SparkyFitness](https://github.com/CodeWithCJ/SparkyFitness) is my MyFitnessPal replacement. I don't use this one as much as I'd like to anymore, but I'm planning to do better next year, like everybody else.
+[SparkyFitness](https://github.com/CodeWithCJ/SparkyFitness) is my MyFitnessPal replacement, so it's mostly there for tracking calories. You can search for a food, you can scan the barcode on the package, or you can take a picture of your plate and have an AI model try to figure out what's on it. It can also keep track of things such as exercise, water and weight.
+
+![Adding a food to breakfast in SparkyFitness, with a button to scan a barcode or a label](./img/sparkyfitness.webp)
+
+I don't use this one as much as I'd like to anymore, but I'm planning to do better next year, like everybody else.
 
 ### Maker
 
 #### Bambuddy
 
-<!-- TODO(Mircea): add a screenshot or clip of Bambuddy during a print, once it's recorded. -->
+[Bambuddy](https://github.com/maziggy/bambuddy) is hands down one of the best apps I deployed this year. I have a Bambu Lab P2S, and by default those are tied to Bambu's cloud. With Bambuddy, my printer is fully disconnected from it and only talks to my own server, and I can still get to it through my VPN when I'm not at home.
 
-**Top six.** [Bambuddy](https://github.com/maziggy/bambuddy) is hands down one of the best apps I deployed this year. I have a Bambu Lab P2S, and by default those are tied to Bambu's cloud. With Bambuddy, my printer is fully disconnected from it and only talks to my own server, and I can still get to it through my VPN when I'm not at home.
+![Bambuddy in the middle of a print: the printer's status, temperatures and filaments on the left, and its live camera on the right](./img/bambuddy.webp)
 
 #### ModelHub
 
-![My model library in ModelHub](./img/modelhub.webp)
+[ModelHub](https://github.com/mirceanton/model-hub) is another one that I made, and you can think of it as my own private Printables. I wanted my models to be on a normal network share, I wanted to keep the older versions, and I didn't want to be locked into the app.
 
-[ModelHub](https://github.com/mirceanton/model-hub) is another one that I made, and you can think of it as my own private Printables. I wanted my models to be on a normal network share, I wanted to keep the older versions, and I didn't want to be locked into the app. So the way it works is that every model is just a Git repository, and when I upload a new version, that's a new commit. If ModelHub disappears tomorrow, I still have a folder with my models in it and their entire history.
+{{< video src="img/modelhub.mp4" poster="img/modelhub-poster.webp" width="1280" height="720" alt="Spinning my ASUS PN64 rack mount around in ModelHub, then scrolling down to its files and version history" >}}
+
+So the way it works is that every model is just a Git repository, and when I upload a new version, that's a new commit. If ModelHub disappears tomorrow, I still have a folder with my models in it and their entire history.
 
 #### SolidCraft
 
-[SolidCraft](https://solidcraft.io/) is what I use to actually design my parts. It's an open source CAD application made by Tangency Labs, and I can run it in my browser.
+[SolidCraft](https://solidcraft.io/) is what I use to actually design my parts. It's an open source CAD application made by Tangency Labs, it runs in the browser, and for me it's basically an alternative to [Onshape](https://www.onshape.com/), except that it runs on my own server.
 
 {{< video src="img/solidcraft.mp4" poster="img/solidcraft-poster.webp" width="1280" height="720" alt="Opening the plastic enclosure sample in SolidCraft and spinning it around" >}}
 
-### Everything Else
+### Special Mentions
 
 Some of these I use every now and then, and some of them I barely ever open. In the video I said that Carbon, FigCraft and OpenSpeedTest should probably go, so don't be surprised if they're no longer in the repository by the time you're reading this.
 
 #### Teleprompter
 
-If you've watched the video, you've been watching [this one](https://github.com/mirceanton/teleprompter) work the entire time. I made it, and it shows the script on my phone, in front of the camera, while I control it from my computer.
+If you've watched the video, you've been watching [this one](https://github.com/mirceanton/teleprompter) work the entire time. I have a basic teleprompter in front of my camera, which is really just a piece of glass that reflects whatever is on my phone. The annoying part is having to walk over and touch the phone every time I want to start, stop or go back, especially since I'm already recording from my computer.
+
+![The controller on my computer, with the script and the playback buttons, next to the teleprompter on my phone, with the same text in large letters](./img/teleprompter.webp)
+
+So I made an app where I open one page on my phone and one on my computer. I paste the script in on the computer and it shows up on the phone, and then I can start it, pause it, go back a few lines or change the speed, all without touching the phone again until I'm done.
 
 #### DaVinci Resolve Database
 
@@ -229,13 +221,15 @@ DaVinci Resolve can keep its projects in a [PostgreSQL](https://www.postgresql.o
 
 #### WipStudio
 
-![The projects page in WipStudio](./img/wipstudio.webp)
+[WipStudio](https://github.com/pruizlezcano/wipstudio) is what we use with my band while we're working on our songs. Every song gets its own page, where we can upload new versions of it, keep the lyrics next to it, and leave comments at a specific moment in the track. That last one is the important part, because "the lead should come in at 2:13" is a lot more useful than a message saying that something sounds off somewhere in the middle. I'm running [my own fork](https://github.com/mirceanton/wipstudio) of it.
 
-[WipStudio](https://github.com/pruizlezcano/wipstudio) is what we use with my band to leave feedback on our songs while we're working on them. I'm running [my own fork](https://github.com/mirceanton/wipstudio) of it.
+![One of our songs in WipStudio, with its versions, the waveform, and comments that point to a specific moment. The lyrics are blurred](./img/wipstudio.webp)
 
 #### Minecraft Server
 
-[Obviously](https://github.com/itzg/docker-minecraft-server).
+Obviously. I'm using [itzg's image](https://github.com/itzg/docker-minecraft-server) for it, but the interesting part is the router that sits in front of it.
+
+You see, a Minecraft server uses a good amount of memory even if there's nobody on it. So instead of connecting to the server directly, we connect to [mc-router](https://github.com/itzg/mc-router), which looks at the address you typed in to figure out which server you want. If that server is stopped, it starts it for you, and once there's been nobody on it for 30 minutes, it shuts it back down. The only downside is that the first one to join has to wait for it to boot.
 
 #### Atuin
 
@@ -255,13 +249,15 @@ DaVinci Resolve can keep its projects in a [PostgreSQL](https://www.postgresql.o
 
 #### DeckCraft, GridCraft and WordCraft
 
-![A presentation in DeckCraft](./img/deckcraft.webp)
-
 [DeckCraft](https://github.com/storytold/deckcraft), [GridCraft](https://github.com/storytold/gridcraft) and [WordCraft](https://github.com/storytold/wordcraft) are from the ArtCraft suite, and they're my replacement for PowerPoint, Excel and Word. I haven't had any issues with them, though I'm not exactly an office power user. They count as three things.
+
+{{< video src="img/office.mp4" poster="img/office-poster.webp" width="1280" height="720" alt="A presentation in DeckCraft, a small spreadsheet in GridCraft and a document in WordCraft, one after the other" >}}
 
 #### FigCraft
 
 [FigCraft](https://github.com/storytold/figcraft) is from the same suite, and it's for designing interfaces. I barely ever use it.
+
+![A quick wireframe in FigCraft](./img/figcraft.webp)
 
 #### Carbon
 
@@ -288,10 +284,6 @@ DaVinci Resolve can keep its projects in a [PostgreSQL](https://www.postgresql.o
 ![OpenSpeedTest showing 256.4 Mbps down and 6.3 Mbps up](./img/openspeedtest.webp)
 
 [OpenSpeedTest](https://openspeedtest.com/) is a speed test for my local network, although the uploads are currently broken. That's on a wired connection, so it's half of a speed test.
-
-#### Stockii
-
-[Stockii](https://github.com/mirceanton/stockii) keeps track of the stock when selling art supplies at conventions.
 
 ## AI
 
@@ -423,7 +415,7 @@ And this is the part that I kind of brought upon myself by running Kubernetes at
 
 ## So, Where Would I Start?
 
-Well, definitely not with that last list. You don't need three clusters to get started, and you don't really need Kubernetes at all. Out of the 106 things on this page, there are six that I use a lot, some of the others I use every now and then, and most of the rest is only there to keep the first ones running.
+Well, definitely not with that last list. You don't need three clusters to get started, and you don't really need Kubernetes at all. Out of the 105 things on this page, there are six that I use a lot, some of the others I use every now and then, and most of the rest is only there to keep the first ones running.
 
 So if you're just starting out, I'd say pick one app from the first half of this post, run it on an old laptop that you have lying around, and see if you like it. If you do, you can always get a bit carried away with it later, like I did.
 
