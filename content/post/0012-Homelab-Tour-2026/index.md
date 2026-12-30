@@ -203,88 +203,6 @@ So the way it works is that every model is just a Git repository, and when I upl
 
 {{< video src="img/solidcraft.mp4" poster="img/solidcraft-poster.webp" width="1280" height="720" alt="Opening the plastic enclosure sample in SolidCraft and spinning it around" >}}
 
-### Special Mentions
-
-Some of these I use every now and then, and some of them I barely ever open. In the video I said that Carbon, FigCraft and OpenSpeedTest should probably go, so don't be surprised if they're no longer in the repository by the time you're reading this.
-
-#### Teleprompter
-
-If you've watched the video, you've been watching [this one](https://github.com/mirceanton/teleprompter) work the entire time. I have a basic teleprompter in front of my camera, which is really just a piece of glass that reflects whatever is on my phone. The annoying part is having to walk over and touch the phone every time I want to start, stop or go back, especially since I'm already recording from my computer.
-
-![The controller on my computer, with the script and the playback buttons, next to the teleprompter on my phone, with the same text in large letters](./img/teleprompter.webp)
-
-So I made an app where I open one page on my phone and one on my computer. I paste the script in on the computer and it shows up on the phone, and then I can start it, pause it, go back a few lines or change the speed, all without touching the phone again until I'm done.
-
-#### DaVinci Resolve Database
-
-DaVinci Resolve can keep its projects in a [PostgreSQL](https://www.postgresql.org/) database instead of on your computer, so I'm running one for it in the cluster.
-
-#### WipStudio
-
-[WipStudio](https://github.com/pruizlezcano/wipstudio) is what we use with my band while we're working on our songs. Every song gets its own page, where we can upload new versions of it, keep the lyrics next to it, and leave comments at a specific moment in the track. That last one is the important part, because "the lead should come in at 2:13" is a lot more useful than a message saying that something sounds off somewhere in the middle. I'm running [my own fork](https://github.com/mirceanton/wipstudio) of it.
-
-![One of our songs in WipStudio, with its versions, the waveform, and comments that point to a specific moment. The lyrics are blurred](./img/wipstudio.webp)
-
-#### Minecraft Server
-
-Obviously. I'm using [itzg's image](https://github.com/itzg/docker-minecraft-server) for it, but the interesting part is the router that sits in front of it.
-
-You see, a Minecraft server uses a good amount of memory even if there's nobody on it. So instead of connecting to the server directly, we connect to [mc-router](https://github.com/itzg/mc-router), which looks at the address you typed in to figure out which server you want. If that server is stopped, it starts it for you, and once there's been nobody on it for 30 minutes, it shuts it back down. The only downside is that the first one to join has to wait for it to boot.
-
-#### Atuin
-
-[Atuin](https://atuin.sh/) syncs my shell history, so I can find that one command I ran three months ago on a different computer.
-
-#### Miniflux
-
-![My unread articles in Miniflux](./img/miniflux.webp)
-
-[Miniflux](https://miniflux.app/) is my RSS reader, and I set it up because I wanted to be more mindful about how much I'm scrolling. It's not going great. If you have any good feeds to recommend, please leave them in the comments.
-
-#### Vikunja
-
-![My tasks in Vikunja, where one of them has been due for a month](./img/vikunja.webp)
-
-[Vikunja](https://vikunja.io/) is a to-do app, and as you can probably tell from the picture, pen and paper is still my go-to.
-
-#### DeckCraft, GridCraft and WordCraft
-
-[DeckCraft](https://github.com/storytold/deckcraft), [GridCraft](https://github.com/storytold/gridcraft) and [WordCraft](https://github.com/storytold/wordcraft) are from the ArtCraft suite, and they're my replacement for PowerPoint, Excel and Word. I haven't had any issues with them, though I'm not exactly an office power user. They count as three things.
-
-{{< video src="img/office.mp4" poster="img/office-poster.webp" width="1280" height="720" alt="A presentation in DeckCraft, a small spreadsheet in GridCraft and a document in WordCraft, one after the other" >}}
-
-#### FigCraft
-
-[FigCraft](https://github.com/storytold/figcraft) is from the same suite, and it's for designing interfaces. I barely ever use it.
-
-![A quick wireframe in FigCraft](./img/figcraft.webp)
-
-#### Carbon
-
-![A piece of code in Carbon](./img/carbon.webp)
-
-[Carbon](https://github.com/carbon-app/carbon) turns a piece of code into a nice looking screenshot. I barely ever use this one either.
-
-#### Draw.io
-
-[Draw.io](https://www.drawio.com/), because I like me some diagrams.
-
-#### ConvertX
-
-[ConvertX](https://github.com/C4illin/ConvertX) is for converting files. I don't use it often, but I like not having to upload my files to some random website every time I need to convert something.
-
-#### OmniTools
-
-![The start page of OmniTools](./img/omnitools.webp)
-
-[OmniTools](https://github.com/iib0011/omni-tools) is a collection of small tools that run in the browser, for various things.
-
-#### OpenSpeedTest
-
-![OpenSpeedTest showing 256.4 Mbps down and 6.3 Mbps up](./img/openspeedtest.webp)
-
-[OpenSpeedTest](https://openspeedtest.com/) is a speed test for my local network, although the uploads are currently broken. That's on a wired connection, so it's half of a speed test.
-
 ## AI
 
 ### Hermes
@@ -297,22 +215,28 @@ You see, a Minecraft server uses a good amount of memory even if there's nobody 
 
 ### Hermano
 
-![The Karakeep pull request, merged by my bot: a single changed line that raises the volume from 16Mi to 5Gi](./img/karakeep-pr.webp)
+Now, all of that still needs me to ask for something, and I don't want an agent that I have to babysit and micromanage. I believe that agents become useful when they start proactively taking things off your plate, and that's where [Hermano](https://github.com/mirceanton/hermano) comes in, which is another one that I made.
 
-[Hermano](https://github.com/mirceanton/hermano) is the one that doesn't wait for me to ask, and I made this one as well. Whenever something breaks, the alert goes there first, and an agent looks into it and tries to figure out what went wrong. If it needs to change something in the cluster, it opens a pull request with the fix. The one I talked about in the video, where Karakeep was running out of its 16 **mega**bytes of storage, is [public](https://github.com/mirceanton/home-ops/pull/1416), so you can go and read the entire explanation it wrote.
+![The rules page in Hermano, with one rule for each type of alert that gets handed over to an agent](./img/hermano-rules.webp)
+
+You see, my monitoring stack sends out an alert whenever something breaks, and those alerts go to Hermano first. I have some rules in there that decide which ones should be given to an agent and which ones should be forwarded to me. The agent then looks at the logs, the metrics, the code and the events, figures out what went wrong, and if it needs to change something, it opens a pull request with the fix. I also decide what it can do on its own, and for everything else it has to ask me first.
+
+For example, it turns out that I gave Karakeep 16 megabytes of storage. Not gigabytes... **mega**bytes. So one evening in November I got an alert that it was about to run out of space, and five minutes later there was [a pull request](https://github.com/mirceanton/home-ops/pull/1416) explaining why that was never going to be enough and bumping it to 5 gigs. Three minutes after that it was merged, and I didn't touch anything.
 
 What keeps it the busiest is actually Streamarr, though. When a new file comes in with the wrong tracks, that raises an alert too, and the agent goes in and fixes it.
 
 ![Hermano's report on Big Buck Bunny: the file had an extra French audio track, so the agent removed it and kept the English one](./img/hermano-report.webp)
 
+Is it overkill to have an AI agent fixing my audio tracks? Yes, absolutely. This could just be a bit of regular code, and I am looking into doing that at some point, but this has been working well enough and cheaply enough that I didn't really bother yet.
+
 The part I don't love is that it runs primarily on cloud models, but I simply don't have the hardware to run something like this at home.
 
-### Everything Around Them
+### Gateways and the Such
 
 - **[agentgateway](https://agentgateway.dev/)** is a single gateway that sits in front of all of the models and MCP servers.
 - **[Envoy Ratelimit](https://github.com/envoyproxy/ratelimit)** takes care of the rate limits for that gateway.
-- **[Codex Proxy](https://github.com/hotchpotch/openai-api-server-via-codex)** puts an OpenAI-compatible API in front of a ChatGPT subscription.
-- **Vataf** is a control plane for AI coding agents.
+- **[CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI)** takes an AI subscription, such as the ChatGPT one, and puts a normal API in front of it, so that my other apps can use it as well.
+- **[Vataf](https://github.com/mirceanton/vataf)** is a control plane for AI coding agents.
 
 ### MCP Servers
 
@@ -333,6 +257,88 @@ MCP servers are basically small adapters that let an agent use my other apps, an
 | [Qwen Media](https://github.com/mirceanton/qwen-media-mcp) | Generates images and videos. | Home |
 | [SMTP](https://github.com/mirceanton/smtp-mcp) | Lets an agent send emails, but not read any. | Home |
 | [Utils](https://github.com/mirceanton/utils-mcp) | Handles dates and exact sums, so that the model doesn't have to guess. | Home |
+
+## Special Mentions
+
+Some of these I use every now and then, and some of them I barely ever open. In the video I said that Carbon, FigCraft and OpenSpeedTest should probably go, so don't be surprised if they're no longer in the repository by the time you're reading this.
+
+### Teleprompter
+
+If you've watched the video, you've been watching [this one](https://github.com/mirceanton/teleprompter) work the entire time. I have a basic teleprompter in front of my camera, which is really just a piece of glass that reflects whatever is on my phone. The annoying part is having to walk over and touch the phone every time I want to start, stop or go back, especially since I'm already recording from my computer.
+
+![The controller on my computer, with the script and the playback buttons, next to the teleprompter on my phone, with the same text in large letters](./img/teleprompter.webp)
+
+So I made an app where I open one page on my phone and one on my computer. I paste the script in on the computer and it shows up on the phone, and then I can start it, pause it, go back a few lines or change the speed, all without touching the phone again until I'm done.
+
+### DaVinci Resolve Database
+
+DaVinci Resolve can keep its projects in a [PostgreSQL](https://www.postgresql.org/) database instead of on your computer, so I'm running one for it in the cluster.
+
+### WipStudio
+
+[WipStudio](https://github.com/pruizlezcano/wipstudio) is what we use with my band while we're working on our songs. Every song gets its own page, where we can upload new versions of it, keep the lyrics next to it, and leave comments at a specific moment in the track. That last one is the important part, because "the lead should come in at 2:13" is a lot more useful than a message saying that something sounds off somewhere in the middle. I'm running [my own fork](https://github.com/mirceanton/wipstudio) of it.
+
+![One of our songs in WipStudio, with its versions, the waveform, and comments that point to a specific moment. The lyrics are blurred](./img/wipstudio.webp)
+
+### Minecraft Server
+
+Obviously. I'm using [itzg's image](https://github.com/itzg/docker-minecraft-server) for it, but the interesting part is the router that sits in front of it.
+
+You see, a Minecraft server uses a good amount of memory even if there's nobody on it. So instead of connecting to the server directly, we connect to [mc-router](https://github.com/itzg/mc-router), which looks at the address you typed in to figure out which server you want. If that server is stopped, it starts it for you, and once there's been nobody on it for 30 minutes, it shuts it back down. The only downside is that the first one to join has to wait for it to boot.
+
+### Atuin
+
+[Atuin](https://atuin.sh/) syncs my shell history, so I can find that one command I ran three months ago on a different computer.
+
+### Miniflux
+
+![My unread articles in Miniflux](./img/miniflux.webp)
+
+[Miniflux](https://miniflux.app/) is my RSS reader, and I set it up because I wanted to be more mindful about how much I'm scrolling. It's not going great. If you have any good feeds to recommend, please leave them in the comments.
+
+### Vikunja
+
+![My tasks in Vikunja, where one of them has been due for a month](./img/vikunja.webp)
+
+[Vikunja](https://vikunja.io/) is a to-do app, and as you can probably tell from the picture, pen and paper is still my go-to.
+
+### DeckCraft, GridCraft and WordCraft
+
+[DeckCraft](https://github.com/storytold/deckcraft), [GridCraft](https://github.com/storytold/gridcraft) and [WordCraft](https://github.com/storytold/wordcraft) are from the ArtCraft suite, and they're my replacement for PowerPoint, Excel and Word. I haven't had any issues with them, though I'm not exactly an office power user. They count as three things.
+
+{{< video src="img/office.mp4" poster="img/office-poster.webp" width="1280" height="720" alt="A presentation in DeckCraft, a small spreadsheet in GridCraft and a document in WordCraft, one after the other" >}}
+
+### FigCraft
+
+[FigCraft](https://github.com/storytold/figcraft) is from the same suite, and it's for designing interfaces. I barely ever use it.
+
+![A quick wireframe in FigCraft](./img/figcraft.webp)
+
+### Carbon
+
+![A piece of code in Carbon](./img/carbon.webp)
+
+[Carbon](https://github.com/carbon-app/carbon) turns a piece of code into a nice looking screenshot. I barely ever use this one either.
+
+### Draw.io
+
+[Draw.io](https://www.drawio.com/), because I like me some diagrams.
+
+### ConvertX
+
+[ConvertX](https://github.com/C4illin/ConvertX) is for converting files. I don't use it often, but I like not having to upload my files to some random website every time I need to convert something.
+
+### OmniTools
+
+![The start page of OmniTools](./img/omnitools.webp)
+
+[OmniTools](https://github.com/iib0011/omni-tools) is a collection of small tools that run in the browser, for various things.
+
+### OpenSpeedTest
+
+![OpenSpeedTest showing 256.4 Mbps down and 6.3 Mbps up](./img/openspeedtest.webp)
+
+[OpenSpeedTest](https://openspeedtest.com/) is a speed test for my local network, although the uploads are currently broken. That's on a wired connection, so it's half of a speed test.
 
 ## The Public Websites
 
