@@ -237,7 +237,7 @@ The part I don't love is that it runs primarily on cloud models, but I simply do
 - **[agentgateway](https://agentgateway.dev/)** is a single gateway that sits in front of all of the models and MCP servers.
 - **[Envoy Ratelimit](https://github.com/envoyproxy/ratelimit)** takes care of the rate limits for that gateway.
 - **[CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI)** takes an AI subscription, such as the ChatGPT one, and puts a normal API in front of it, so that my other apps can use it as well.
-- **[Vataf](https://github.com/mirceanton/vataf)** is a control plane for AI coding agents.
+- **[Paseo](https://paseo.sh)** runs multiple coding agents, which you can manage from your desktop or your phone.
 
 ### MCP Servers
 
