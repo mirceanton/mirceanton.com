@@ -400,6 +400,7 @@ img[data-lqip="done"] { background-image: none !important; }
 :root[data-toc="collapsed"] .toc-reopen { display: inline-flex; }
 .toc ul { margin: 0; padding: 0; list-style: none; }
 .toc ul ul a { padding-left: 26px; font-size: 13.5px; }
+.toc ul ul ul a { padding-left: 40px; font-size: 13px; }
 .toc a {
   display: block; padding: 6px 12px; border-left: 3px solid transparent;
   font-weight: 600; font-size: 14.5px; line-height: 1.35; color: var(--muted); text-decoration: none;
@@ -630,6 +631,8 @@ img[data-lqip="done"] { background-image: none !important; }
   .toc-inline[open] summary .chev { transform: rotate(180deg); }
   .toc-inline .toc { padding: 0 0 10px; }
   .toc-inline .toc a { padding: 9px 16px; font-size: 15px; }
+  .toc-inline .toc ul ul a { padding-left: 32px; }
+  .toc-inline .toc ul ul ul a { padding-left: 48px; }
 }
 
 @media (max-width: 860px) {
